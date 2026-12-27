@@ -156,6 +156,8 @@ def work():
                               f'<a href="/img/work/{cover}.jpg" class="shot">{img(cover, label)}{badge}</a>{more}</div>')
             if blocks:
                 title = f"<h2>{escape(heading)}</h2>" if heading else ""
+                if named and heading == named["title"]:
+                    title += "".join(f'<p class="center">{escape(p)}</p>' for p in named.get("prices", []))
                 grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
                 f'{"".join(grids)}'

@@ -17,7 +17,7 @@ Then open http://localhost:4173.
 - `booking` and `booking_note` in `settings.json` are the notice on the home and quote pages. Empty `booking` hides it.
 - In `settings.json`, each category has `sets`: the photos of one piece. The first one is the cover.
   A photo that is in no set gets its own tile.
-- `named` in a category puts one design under its own heading. List the cover photo of each of its sets.
+- `named` in a category puts one design under its own heading. List the cover photo of each of its sets. Its `prices` lines show under the heading.
 - `reviews.json` has the reviews and replies. To add one, copy an entry and edit it.
 - Run `python3 build.py` after any change.
 - New photos go in `docs/img/work/` as `name-07.jpg` (large) and `name-07-s.jpg` (small), with the size added to `tools/dims.json`.
