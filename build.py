@@ -124,7 +124,7 @@ def review(r):
 
 def badges():
     items = [("google", "5.0 ★", "11 ratings on Google"),
-             ("facebook", "100%", "recommend on Facebook (6 reviews)"),
+             ("facebook", "100%", "recommend on Facebook (5 reviews)"),
              ("marketplace", "4.9 ★", "101 Marketplace ratings, across everything Moe has sold")]
     return '<div class="badges">' + "".join(
         f'<a href="{S["links"][k]}" target="_blank" rel="noopener"><b>{n}</b><span>{t} ↗</span></a>'
