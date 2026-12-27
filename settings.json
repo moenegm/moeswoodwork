@@ -146,6 +146,7 @@
     },
     {
       "slug": "serving-carts",
+      "note": "Every cart is mobile and collapsible, on wheels.",
       "title": "Serving Carts",
       "photos": "serving-carts",
       "cover": "serving-carts-01",

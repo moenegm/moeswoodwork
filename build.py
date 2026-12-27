@@ -167,6 +167,8 @@ def work():
         lines = "".join(f'<p class="center">{escape(p)}</p>' for p in c.get("prices", []))
         if c.get("prices"):
             lines += DEPOSIT
+        if c.get("note"):
+            lines = f'<p class="center">{escape(c["note"])}</p>' + lines
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
                 f'{lines}{"".join(grids)}'
                 f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')
