@@ -28,6 +28,7 @@
       "title": "Dining Sets",
       "photos": "dining-sets",
       "cover": "dining-sets-07",
+      "named": {"title": "Sophia Set", "covers": ["dining-sets-01", "dining-sets-04", "dining-sets-09", "dining-sets-14", "dining-sets-19", "dining-sets-22", "dining-sets-27"]},
       "sets": [
         ["dining-sets-01", "dining-sets-02", "dining-sets-03"],
         ["dining-sets-04", "dining-sets-05", "dining-sets-06", "dining-sets-07", "dining-sets-08"],

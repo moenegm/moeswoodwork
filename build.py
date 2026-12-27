@@ -136,16 +136,29 @@ def work():
         sets = [[n for n in g if n in names] for g in c.get("sets", [])]
         listed = {n for g in sets for n in g}
         sets += [[n] for n in names if n not in listed]
-        blocks = []
-        for number, group in enumerate(filter(None, sets), 1):
-            label = f"{c['title']} {number}"
-            cover, rest = group[0], group[1:]
-            badge = f'<span class="count">{len(group)} photos</span>' if rest else ""
-            more = "".join(f'<a href="/img/work/{n}.jpg" hidden></a>' for n in rest)
-            blocks.append(f'<div class="set" data-label="{escape(label)}">'
-                          f'<a href="/img/work/{cover}.jpg" class="shot">{img(cover, label)}{badge}</a>{more}</div>')
+        # A named design gets its own heading; the other pieces go under "Other".
+        named = c.get("named")
+        sets = list(filter(None, sets))
+        if named:
+            parts = [(named["title"], named["title"], [g for g in sets if g[0] in named["covers"]]),
+                     (f"Other {c['title']}", c["title"], [g for g in sets if g[0] not in named["covers"]])]
+        else:
+            parts = [("", c["title"], sets)]
+        grids = []
+        for heading, prefix, groups in parts:
+            blocks = []
+            for number, group in enumerate(groups, 1):
+                label = f"{prefix} {number}"
+                cover, rest = group[0], group[1:]
+                badge = f'<span class="count">{len(group)} photos</span>' if rest else ""
+                more = "".join(f'<a href="/img/work/{n}.jpg" hidden></a>' for n in rest)
+                blocks.append(f'<div class="set" data-label="{escape(label)}">'
+                              f'<a href="/img/work/{cover}.jpg" class="shot">{img(cover, label)}{badge}</a>{more}</div>')
+            if blocks:
+                title = f"<h2>{escape(heading)}</h2>" if heading else ""
+                grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
-                f'<div class="sets">{"".join(blocks)}</div>'
+                f'{"".join(grids)}'
                 f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')
         page(f"/{c['slug']}/", c["title"], body)
 
