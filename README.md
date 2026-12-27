@@ -1,0 +1,30 @@
+# Moe's Woodwork
+
+The website for moeswoodwork.com. Plain static pages, served from `docs/`.
+
+## Run it
+
+```bash
+python3 build.py
+python3 -m http.server 4173 --directory docs
+```
+
+Then open http://localhost:4173.
+
+## Change things
+
+- `settings.json` has the contact info, headline, colors, links, categories and cover photos.
+- In `settings.json`, each category has `sets`: the photos of one piece. The first one is the cover.
+  A photo that is in no set gets its own tile.
+- `reviews.json` has the reviews and replies. To add one, copy an entry and edit it.
+- Run `python3 build.py` after any change.
+- New photos go in `docs/img/work/` as `name-07.jpg` (large) and `name-07-s.jpg` (small), with the size added to `tools/dims.json`.
+
+## Forms
+
+The quote and review forms send to the address in `form_url`. New reviews arrive by email.
+Nothing shows on the site until it is added to `reviews.json`.
+
+## Controls
+
+Click a cover to open that piece. Use the arrows, arrow keys, thumbnails or a swipe to move, and Esc to close.

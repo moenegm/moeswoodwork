@@ -1,0 +1,143 @@
+{
+  "name": "Moe's Woodwork",
+  "place": "Marysville, Washington",
+  "phone": "",
+  "email": "moe@moeswoodwork.com",
+  "form_url": "https://formspree.io/f/xdobpnao",
+  "headline": "Solid wood furniture, built by hand",
+  "intro": "Algebra teacher turned wood whisperer. Let me know what you need and I'll make it.",
+  "hero_photo": "specialty-tables-01",
+  "home_review_names": ["Bronson", "Josephine", "Jason"],
+  "colors": {
+    "cream": "#f6f0e4",
+    "card": "#fffaf0",
+    "walnut": "#3b2a1e",
+    "pine": "#2f5d3a",
+    "tan": "#c89b6a"
+  },
+  "links": {
+    "google": "https://www.google.com/maps/place/Moe%27s+woodwork/@48.125092,-122.1626155,17z/data=!4m8!3m7!1s0x5485510af88ed02f:0xd1a83067b736706b!8m2!3d48.125092!4d-122.1626155!9m1!1b1!16s%2Fg%2F11y1s93gkm",
+    "facebook": "https://www.facebook.com/moeswoodwork/reviews",
+    "marketplace": "https://www.facebook.com/marketplace/profile/100006256475611/"
+  },
+  "categories": [
+    {
+      "slug": "dining-sets",
+      "title": "Dining Sets",
+      "photos": "dining-sets",
+      "cover": "dining-sets-07",
+      "sets": [
+        ["dining-sets-01", "dining-sets-02", "dining-sets-03"],
+        ["dining-sets-04", "dining-sets-05", "dining-sets-06", "dining-sets-07", "dining-sets-08"],
+        ["dining-sets-09", "dining-sets-10", "dining-sets-11", "dining-sets-12", "dining-sets-13"],
+        ["dining-sets-14", "dining-sets-15", "dining-sets-16", "dining-sets-17"],
+        ["dining-sets-18"],
+        ["dining-sets-19", "dining-sets-20", "dining-sets-21"],
+        ["dining-sets-22", "dining-sets-23", "dining-sets-24", "dining-sets-25", "dining-sets-26"],
+        ["dining-sets-27", "dining-sets-28", "dining-sets-29", "dining-sets-30"]
+      ]
+    },
+    {
+      "slug": "tables",
+      "title": "Tables",
+      "photos": "tables",
+      "cover": "tables-03",
+      "sets": [
+        ["tables-01", "tables-02", "tables-03", "tables-04", "tables-05", "tables-06", "tables-07"],
+        ["tables-08", "tables-09", "tables-10", "tables-15"],
+        ["tables-11", "tables-12", "tables-13"],
+        ["tables-14", "tables-16", "tables-17"],
+        ["tables-18", "tables-19", "tables-20", "tables-21", "tables-22"],
+        ["tables-23", "tables-24", "tables-25", "tables-26"],
+        ["tables-27", "tables-28", "tables-29", "tables-30"],
+        ["tables-31"],
+        ["tables-32", "tables-33"],
+        ["tables-34"]
+      ]
+    },
+    {
+      "slug": "coffee-tables",
+      "title": "Coffee Tables",
+      "photos": "coffee-tables",
+      "cover": "coffee-tables-04",
+      "sets": [
+        ["coffee-tables-02", "coffee-tables-03"],
+        ["coffee-tables-04", "coffee-tables-05", "coffee-tables-06", "coffee-tables-07", "coffee-tables-08"],
+        ["coffee-tables-09", "coffee-tables-10", "coffee-tables-11", "coffee-tables-12", "coffee-tables-13", "coffee-tables-14"],
+        ["coffee-tables-15", "coffee-tables-16", "coffee-tables-17", "coffee-tables-18", "coffee-tables-19", "coffee-tables-20", "coffee-tables-21", "coffee-tables-22"]
+      ]
+    },
+    {
+      "slug": "specialty-tables",
+      "title": "Specialty Tables",
+      "photos": "specialty-tables",
+      "cover": "specialty-tables-02",
+      "sets": [
+        ["specialty-tables-01", "specialty-tables-02", "specialty-tables-03", "specialty-tables-04", "specialty-tables-05"],
+        ["specialty-tables-06", "specialty-tables-07"]
+      ]
+    },
+    {
+      "slug": "benches",
+      "title": "Benches",
+      "photos": "benches",
+      "cover": "benches-19",
+      "sets": [
+        ["benches-01", "benches-02", "benches-03", "benches-04", "benches-16"],
+        ["benches-05", "benches-06", "benches-07", "benches-08", "benches-09"],
+        ["benches-10"],
+        ["benches-11", "benches-15"],
+        ["benches-12"],
+        ["benches-13"],
+        ["benches-14"],
+        ["benches-17", "benches-18", "benches-19"]
+      ]
+    },
+    {
+      "slug": "cabinets",
+      "title": "Cabinets",
+      "photos": "cabinates",
+      "cover": "cabinates-06",
+      "sets": [
+        ["cabinates-05", "cabinates-06", "cabinates-07", "cabinates-08", "cabinates-03", "cabinates-04", "cabinates-01", "cabinates-02", "cabinates-09"]
+      ]
+    },
+    {
+      "slug": "bedroom-furniture",
+      "title": "Bedroom Furniture",
+      "photos": "bedroom-furniture",
+      "cover": "bedroom-furniture-03",
+      "sets": [
+        ["bedroom-furniture-02", "bedroom-furniture-03", "bedroom-furniture-01"]
+      ]
+    },
+    {
+      "slug": "smaller-items",
+      "title": "Cutting Boards",
+      "photos": "smaller-items",
+      "cover": "smaller-items-06",
+      "sets": [
+        ["smaller-items-02", "smaller-items-01", "smaller-items-03"],
+        ["smaller-items-04", "smaller-items-05", "smaller-items-06", "smaller-items-07"],
+        ["smaller-items-11", "smaller-items-15", "smaller-items-08", "smaller-items-12", "smaller-items-09", "smaller-items-13", "smaller-items-10", "smaller-items-14"]
+      ]
+    },
+    {
+      "slug": "small-gifts",
+      "title": "Small Gifts",
+      "photos": "small-gifts",
+      "cover": "small-gifts-02",
+      "sets": [
+        ["small-gifts-01", "small-gifts-02"],
+        ["small-gifts-03", "small-gifts-04", "small-gifts-05", "small-gifts-06"]
+      ]
+    },
+    {
+      "slug": "color-samples",
+      "title": "Color Samples",
+      "photos": "color-samples",
+      "cover": "color-samples-07"
+    }
+  ],
+  "skip_photos": ["coffee-tables-01"]
+}

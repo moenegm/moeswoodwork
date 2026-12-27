@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Builds the pages in docs/ from settings.json and reviews.json."""
+import json
+import pathlib
+from html import escape
+
+ROOT = pathlib.Path(__file__).resolve().parent
+OUT = ROOT / "docs"
+S = json.loads((ROOT / "settings.json").read_text())
+REVIEWS = json.loads((ROOT / "reviews.json").read_text())
+DIMS = json.loads((ROOT / "tools/dims.json").read_text())
+SOURCES = {"google": "Google", "facebook": "Facebook", "marketplace": "Marketplace"}
+TEL = "".join(c for c in S["phone"] if c.isdigit())
+# Leave "phone" empty in settings.json to hide it everywhere.
+PHONE = f'<a href="tel:+1{TEL}">{escape(S["phone"])}</a>' if TEL else ""
+
+
+def photos(cat):
+    names = sorted(n for n in DIMS if n.rsplit("-", 1)[0] == cat["photos"])
+    return [n for n in names if n not in S["skip_photos"]]
+
+
+def img(name, alt, small=True, lazy=True, cls=""):
+    w, h = DIMS[name]
+    load = ' loading="lazy"' if lazy else ""
+    klass = f' class="{cls}"' if cls else ""
+    return (f'<img{klass} src="/img/work/{name}{"-s" if small else ""}.jpg" '
+            f'width="{w}" height="{h}" alt="{escape(alt)}"{load}>')
+
+
+def page(path, title, body, desc=None):
+    nav = [("/work/", "Work"), ("/reviews/", "Reviews"), ("/quote/", "Get a quote")]
+    links = "".join(
+        f'<a href="{h}"{" aria-current=page" if path == h else ""}>{t}</a>' for h, t in nav)
+    colors = ";".join(f"--{k}:{v}" for k, v in S["colors"].items())
+    full = S["name"] if path == "/" else f"{title} | {S['name']}"
+    desc = desc or f"{S['headline']} in {S['place']}."
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(full)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>:root{{{colors}}}</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="" width="64" height="64"><span>{escape(S['name'])}</span></a>
+  <nav>{links}</nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <img src="/img/logo.png" alt="" width="96" height="96" loading="lazy">
+  <p><strong>{escape(S['name'])}</strong><br>{escape(S['place'])}</p>
+  <p>{PHONE + "<br>" if PHONE else ""}<a href="mailto:{S['email']}">{S['email']}</a></p>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>
+"""
+    dest = OUT / path.strip("/") / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(html)
+
+
+def redirect(path, to):
+    dest = OUT / path / "index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={to}">'
+                    f'<link rel="canonical" href="{to}"><a href="{to}">This page has moved.</a>\n')
+
+
+def tiles(cats):
+    out = []
+    for c in cats:
+        out.append(f'<a class="tile" href="/{c["slug"]}/">{img(c["cover"], c["title"])}'
+                   f'<span>{escape(c["title"])}</span></a>')
+    return f'<div class="tiles">{"".join(out)}</div>'
+
+
+def review(r):
+    link = S["links"][r["source"]]
+    text = "".join(f"<p>{escape(p)}</p>" for p in r["text"].split("\n"))
+    meta = " · ".join(filter(None, [r.get("date"), SOURCES[r["source"]]]))
+    reply = (f'<div class="reply"><strong>Reply from Moe</strong><p>{escape(r["reply"])}</p></div>'
+             if r["reply"] else "")
+    stars = '<div class="stars" aria-label="5 out of 5 stars">★★★★★</div>' if r["source"] == "google" else ""
+    return (f'<article class="review" data-source="{r["source"]}">'
+            f'<header><span class="initial" aria-hidden="true">{escape(r["name"][0])}</span>'
+            f'<div><h3>{escape(r["name"])}</h3><a href="{link}" target="_blank" rel="noopener">{meta} ↗</a></div></header>'
+            f'{stars}{text}{reply}</article>')
+
+
+def badges():
+    items = [("google", "5.0 ★", "11 ratings on Google"),
+             ("facebook", "100%", "recommend on Facebook (6 reviews)"),
+             ("marketplace", "4.9 ★", "101 Marketplace ratings, across everything Moe has sold")]
+    return '<div class="badges">' + "".join(
+        f'<a href="{S["links"][k]}" target="_blank" rel="noopener"><b>{n}</b><span>{t} ↗</span></a>'
+        for k, n, t in items) + "</div>"
+
+
+def home():
+    picks = [next(r for r in REVIEWS if r["name"] == n) for n in S["home_review_names"]]
+    body = f"""<section class="hero">
+  <div>
+    <h1>{escape(S['headline'])}</h1>
+    <p>{escape(S['intro'])}</p>
+    <p><a class="button" href="/quote/">Get a quote</a> <a class="button plain" href="/work/">See the work</a></p>
+  </div>
+  {img(S['hero_photo'], 'A glass top shadow box table', small=False, lazy=False)}
+</section>
+<section><h2>What I build</h2>{tiles(S['categories'])}</section>
+<section><h2>What people say</h2>{badges()}
+<div class="reviews">{"".join(review(r) for r in picks)}</div>
+<p class="center"><a class="button plain" href="/reviews/">Read all reviews</a></p></section>"""
+    page("/", S["name"], body)
+
+
+def work():
+    page("/work/", "Work", f"<section><h1>Work</h1>{tiles(S['categories'])}</section>")
+    for c in S["categories"]:
+        names = photos(c)
+        sets = [[n for n in g if n in names] for g in c.get("sets", [])]
+        listed = {n for g in sets for n in g}
+        sets += [[n] for n in names if n not in listed]
+        blocks = []
+        for number, group in enumerate(filter(None, sets), 1):
+            label = f"{c['title']} {number}"
+            cover, rest = group[0], group[1:]
+            badge = f'<span class="count">{len(group)} photos</span>' if rest else ""
+            more = "".join(f'<a href="/img/work/{n}.jpg" hidden></a>' for n in rest)
+            blocks.append(f'<div class="set" data-label="{escape(label)}">'
+                          f'<a href="/img/work/{cover}.jpg" class="shot">{img(cover, label)}{badge}</a>{more}</div>')
+        body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
+                f'<div class="sets">{"".join(blocks)}</div>'
+                f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')
+        page(f"/{c['slug']}/", c["title"], body)
+
+
+def reviews():
+    body = f"""<section><h1>Reviews</h1>{badges()}
+<p class="center"><a class="button" href="/review/">Leave a review</a></p>
+<div class="reviews">{"".join(review(r) for r in REVIEWS)}</div></section>"""
+    page("/reviews/", "Reviews", body)
+
+
+def form(subject, fields, button):
+    return f"""<form class="card" action="{S['form_url']}" method="POST">
+<input type="hidden" name="_subject" value="{subject}">
+<input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off">
+{fields}
+<button class="button" type="submit">{button}</button>
+</form>"""
+
+
+def forms():
+    options = "".join(f"<option>{escape(c['title'])}</option>" for c in S["categories"] if c["slug"] != "color-samples")
+    colors = next(c for c in S["categories"] if c["slug"] == "color-samples")
+    quote = f"""<label>Your name <input name="name" autocomplete="name" required></label>
+<label>Email <input type="email" name="email" autocomplete="email" required></label>
+<label>Phone (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+<label>What would you like? <select name="item">{options}<option>Something else</option></select></label>
+<label>Size, wood, color and any other details <textarea name="message" rows="6" required></textarea></label>"""
+    page("/quote/", "Get a quote", f"""<section class="narrow"><h1>Get a quote</h1>
+<p>Tell me what you have in mind. A rough drawing or idea is enough to start.
+Want to pick a finish? <a href="/{colors['slug']}/">See the color samples</a>.</p>
+{form("Quote request", quote, "Send request")}
+<p class="center">Or {"call " + PHONE if PHONE else f'email <a href="mailto:{S["email"]}">{S["email"]}</a>'}.</p></section>""")
+
+    stars = "".join(f'<option value="{n}">{"★" * n} ({n})</option>' for n in range(5, 0, -1))
+    fields = f"""<label>Your first name <input name="name" autocomplete="given-name" required></label>
+<label>Email (not shown on the site) <input type="email" name="email" autocomplete="email" required></label>
+<label>Rating <select name="rating">{stars}</select></label>
+<label>What did I make for you? <input name="item"></label>
+<label>Your review <textarea name="review" rows="6" required></textarea></label>"""
+    page("/review/", "Leave a review", f"""<section class="narrow"><h1>Leave a review</h1>
+<p>Thank you for taking the time. I read each review before it goes on the site.</p>
+{form("New website review", fields, "Send review")}</section>""")
+
+
+home()
+work()
+reviews()
+forms()
+redirect("cabinates", "/cabinets/")
+redirect("contact", "/quote/")
+print("Built", OUT)
