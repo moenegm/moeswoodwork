@@ -28,6 +28,11 @@ def img(name, alt, small=True, lazy=True, cls=""):
             f'width="{w}" height="{h}" alt="{escape(alt)}"{load}>')
 
 
+# Leave "booking" empty in settings.json to hide the notice.
+BOOKING = (f'<p class="booking"><strong>{escape(S["booking"])}</strong> {escape(S["booking_note"])}</p>'
+           if S["booking"] else "")
+
+
 def page(path, title, body, desc=None):
     nav = [("/work/", "Work"), ("/reviews/", "Reviews"), ("/quote/", "Get a quote")]
     links = "".join(
@@ -112,6 +117,7 @@ def home():
   <div>
     <h1>{escape(S['headline'])}</h1>
     <p>{escape(S['intro'])}</p>
+    {BOOKING}
     <p><a class="button" href="/quote/">Get a quote</a> <a class="button plain" href="/work/">See the work</a></p>
   </div>
   {img(S['hero_photo'], 'A glass top shadow box table', small=False, lazy=False)}
@@ -171,6 +177,7 @@ def forms():
     page("/quote/", "Get a quote", f"""<section class="narrow"><h1>Get a quote</h1>
 <p>Tell me what you have in mind. A rough drawing or idea is enough to start.
 Want to pick a finish? <a href="/{colors['slug']}/">See the color samples</a>.</p>
+{BOOKING}
 {form("Quote request", quote, "Send request")}
 <p class="center">Or {"call " + PHONE if PHONE else f'email <a href="mailto:{S["email"]}">{S["email"]}</a>'}.</p></section>""")
 

@@ -14,6 +14,7 @@ Then open http://localhost:4173.
 ## Change things
 
 - `settings.json` has the contact info, headline, colors, links, categories and cover photos.
+- `booking` and `booking_note` in `settings.json` are the notice on the home and quote pages. Empty `booking` hides it.
 - In `settings.json`, each category has `sets`: the photos of one piece. The first one is the cover.
   A photo that is in no set gets its own tile.
 - `reviews.json` has the reviews and replies. To add one, copy an entry and edit it.
