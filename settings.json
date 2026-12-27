@@ -156,15 +156,6 @@
       ]
     },
     {
-      "slug": "outdoor",
-      "title": "Outdoor",
-      "photos": "outdoor",
-      "cover": "outdoor-01",
-      "sets": [
-        ["outdoor-01"]
-      ]
-    },
-    {
       "slug": "color-samples",
       "title": "Color Samples",
       "photos": "color-samples",
