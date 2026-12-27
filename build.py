@@ -159,8 +159,9 @@ def work():
                 if named and heading == named["title"]:
                     title += "".join(f'<p class="center">{escape(p)}</p>' for p in named.get("prices", []))
                 grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
+        lines = "".join(f'<p class="center">{escape(p)}</p>' for p in c.get("prices", []))
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
-                f'{"".join(grids)}'
+                f'{lines}{"".join(grids)}'
                 f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')
         page(f"/{c['slug']}/", c["title"], body)
 

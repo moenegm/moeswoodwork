@@ -42,6 +42,7 @@
     },
     {
       "slug": "tables",
+      "prices": ["Sophia Farmhouse Table starting at $900 in Douglas fir. Hardwood from $1,800.", "Price is for a table up to 6' long by 36\" wide. Longer, wider or other woods are quoted."],
       "title": "Tables",
       "photos": "tables",
       "cover": "tables-03",
