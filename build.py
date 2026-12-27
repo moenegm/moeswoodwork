@@ -34,7 +34,21 @@ BOOKING = (f'<p class="booking"><strong>{escape(S["booking"])}</strong> {escape(
 
 
 # Leave "deposit" empty in settings.json to hide it.
-DEPOSIT = f'<p class="center">{escape(S["deposit"])}</p>' if S["deposit"] else ""
+DEPOSIT = f'<p class="deposit">{escape(S["deposit"])}</p>' if S["deposit"] else ""
+
+
+def price_panel(p):
+    """The price box on a category page. Every part of it is optional."""
+    if not p:
+        return ""
+    top = ""
+    if p.get("from"):
+        what = f'<span>{escape(p["for"])}</span>' if p.get("for") else ""
+        top = f'<p class="from"><span>Starting at</span><b>{escape(p["from"])}</b>{what}</p>'
+    rows = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in p.get("options", []))
+    rows = f"<dl>{rows}</dl>" if rows else ""
+    note = f'<p>{escape(p["note"])}</p>' if p.get("note") else ""
+    return f'<div class="price">{top}<div class="terms">{rows}{note}{DEPOSIT}</div></div>'
 
 
 def page(path, title, body, desc=None):
@@ -88,8 +102,10 @@ def redirect(path, to):
 def tiles(cats):
     out = []
     for c in cats:
+        start = (c.get("price") or c.get("named", {}).get("price") or {}).get("from")
+        start = f"<small>From {escape(start)}</small>" if start else ""
         out.append(f'<a class="tile" href="/{c["slug"]}/">{img(c["cover"], c["title"])}'
-                   f'<span>{escape(c["title"])}</span></a>')
+                   f'<span>{escape(c["title"])}{start}</span></a>')
     return f'<div class="tiles">{"".join(out)}</div>'
 
 
@@ -155,20 +171,18 @@ def work():
                 label = f"{prefix} {number}"
                 cover, rest = group[0], group[1:]
                 badge = f'<span class="count">{len(group)} photos</span>' if rest else ""
+                tag = S["tags"].get(cover)
+                badge += f'<span class="count tag">{escape(tag)}</span>' if tag else ""
                 more = "".join(f'<a href="/img/work/{n}.jpg" hidden></a>' for n in rest)
                 blocks.append(f'<div class="set" data-label="{escape(label)}">'
                               f'<a href="/img/work/{cover}.jpg" class="shot">{img(cover, label)}{badge}</a>{more}</div>')
             if blocks:
                 title = f"<h2>{escape(heading)}</h2>" if heading else ""
                 if named and heading == named["title"]:
-                    title += "".join(f'<p class="center">{escape(p)}</p>' for p in named.get("prices", []))
-                    title += DEPOSIT if named.get("prices") else ""
+                    title += price_panel(named.get("price"))
                 grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
-        lines = "".join(f'<p class="center">{escape(p)}</p>' for p in c.get("prices", []))
-        if c.get("prices"):
-            lines += DEPOSIT
-        if c.get("note"):
-            lines = f'<p class="center">{escape(c["note"])}</p>' + lines
+        lines = f'<p>{escape(c["note"])}</p>' if c.get("note") else ""
+        lines += price_panel(c.get("price"))
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
                 f'{lines}{"".join(grids)}'
                 f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')

@@ -29,7 +29,7 @@
       "title": "Dining Sets",
       "photos": "dining-sets",
       "cover": "dining-sets-07",
-      "named": {"title": "Sophia Set", "prices": ["Starting at $1,200 in Douglas fir with two benches. Table with one bench from $1,100, table alone from $900. Hardwood from $1,800.", "Price is for a table up to 6' long by 36\" wide. Longer, wider or other woods are quoted."], "covers": ["dining-sets-01", "dining-sets-04", "dining-sets-09", "dining-sets-14", "dining-sets-19", "dining-sets-22", "dining-sets-27"]},
+      "named": {"title": "Sophia Set", "price": {"from": "$1,100", "for": "Douglas fir table with one bench", "options": [["Table with two benches", "from $1,200"], ["Table alone", "from $900"], ["Hardwood sets", "from $2,100"]], "note": "Price is for a table up to 6' long by 36\" wide. Longer, wider or other woods are quoted."}, "covers": ["dining-sets-01", "dining-sets-04", "dining-sets-09", "dining-sets-14", "dining-sets-19", "dining-sets-22", "dining-sets-27"]},
       "sets": [
         ["dining-sets-01", "dining-sets-02", "dining-sets-03"],
         ["dining-sets-04", "dining-sets-05", "dining-sets-06", "dining-sets-07", "dining-sets-08"],
@@ -43,7 +43,7 @@
     },
     {
       "slug": "tables",
-      "prices": ["Sophia Farmhouse Table starting at $900 in Douglas fir. Hardwood from $1,800.", "Price is for a table up to 6' long by 36\" wide. Longer, wider or other woods are quoted."],
+      "price": {"from": "$900", "for": "Sophia Farmhouse Table in Douglas fir", "options": [["Hardwood", "from $1,800"]], "note": "Price is for a table up to 6' long by 36\" wide. Longer, wider or other woods are quoted."},
       "title": "Tables",
       "photos": "tables",
       "cover": "tables-03",
@@ -63,11 +63,11 @@
     },
     {
       "slug": "coffee-tables",
-      "prices": ["Starting at $350. Message me for your exact design."],
+      "price": {"from": "$350", "note": "Message me for your exact design."},
       "title": "Coffee Tables",
       "photos": "coffee-tables",
       "cover": "coffee-tables-04",
-      "named": {"title": "Sophia Coffee Table", "covers": ["coffee-tables-23"]},
+      "named": {"title": "Sophia Coffee Table", "covers": ["coffee-tables-04", "coffee-tables-23"]},
       "sets": [
         ["coffee-tables-02", "coffee-tables-03"],
         ["coffee-tables-04", "coffee-tables-05", "coffee-tables-06", "coffee-tables-07", "coffee-tables-08"],
@@ -78,7 +78,7 @@
     },
     {
       "slug": "specialty-tables",
-      "prices": ["Starting at $250. Message me for your exact design."],
+      "price": {"from": "$250", "note": "Message me for your exact design."},
       "title": "Specialty Tables",
       "photos": "specialty-tables",
       "cover": "specialty-tables-02",
@@ -90,7 +90,7 @@
     },
     {
       "slug": "benches",
-      "prices": ["Starting at $200. Message me for your exact design."],
+      "price": {"from": "$200", "note": "Message me for your exact design."},
       "title": "Benches",
       "photos": "benches",
       "cover": "benches-19",
@@ -107,7 +107,7 @@
     },
     {
       "slug": "cabinets",
-      "prices": ["Starting at $300. Message me for your exact design."],
+      "price": {"from": "$300", "note": "Message me for your exact design."},
       "title": "Cabinets",
       "photos": "cabinates",
       "cover": "cabinates-10",
@@ -117,7 +117,7 @@
     },
     {
       "slug": "bedroom-furniture",
-      "prices": ["Message me for a price on your exact design."],
+      "price": {"note": "Message me for a price on your exact design."},
       "title": "Bedroom Furniture",
       "photos": "bedroom-furniture",
       "cover": "bedroom-furniture-03",
@@ -127,7 +127,7 @@
     },
     {
       "slug": "smaller-items",
-      "prices": ["Starting at $50. Message me for your exact design."],
+      "price": {"from": "$50", "note": "Message me for your exact design."},
       "title": "Cutting Boards",
       "photos": "smaller-items",
       "cover": "smaller-items-06",
@@ -139,7 +139,7 @@
     },
     {
       "slug": "small-gifts",
-      "prices": ["Starting at $35. Message me for your exact design."],
+      "price": {"from": "$35", "note": "Message me for your exact design."},
       "title": "Small Gifts",
       "photos": "small-gifts",
       "cover": "small-gifts-02",
@@ -153,7 +153,7 @@
     },
     {
       "slug": "serving-carts",
-      "prices": ["Starting at $600. Message me for your exact design."],
+      "price": {"from": "$600", "note": "Message me for your exact design."},
       "note": "Every cart is mobile and collapsible, on wheels.",
       "title": "Serving Carts",
       "photos": "serving-carts",
@@ -170,5 +170,6 @@
       "cover": "color-samples-07"
     }
   ],
+  "tags": {"coffee-tables-04": "Hardwood"},
   "skip_photos": ["coffee-tables-01"]
 }
