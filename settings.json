@@ -57,7 +57,8 @@
         ["tables-27", "tables-28", "tables-29", "tables-30"],
         ["tables-31"],
         ["tables-32", "tables-33"],
-        ["tables-34"]
+        ["tables-34"],
+        ["tables-35", "tables-36", "tables-37", "tables-38", "tables-39", "tables-40"]
       ]
     },
     {
@@ -65,11 +66,13 @@
       "title": "Coffee Tables",
       "photos": "coffee-tables",
       "cover": "coffee-tables-04",
+      "named": {"title": "Sophia Coffee Table", "covers": ["coffee-tables-23"]},
       "sets": [
         ["coffee-tables-02", "coffee-tables-03"],
         ["coffee-tables-04", "coffee-tables-05", "coffee-tables-06", "coffee-tables-07", "coffee-tables-08"],
         ["coffee-tables-09", "coffee-tables-10", "coffee-tables-11", "coffee-tables-12", "coffee-tables-13", "coffee-tables-14"],
-        ["coffee-tables-15", "coffee-tables-16", "coffee-tables-17", "coffee-tables-18", "coffee-tables-19", "coffee-tables-20", "coffee-tables-21", "coffee-tables-22"]
+        ["coffee-tables-15", "coffee-tables-16", "coffee-tables-17", "coffee-tables-18", "coffee-tables-19", "coffee-tables-20", "coffee-tables-21", "coffee-tables-22"],
+        ["coffee-tables-23", "coffee-tables-24", "coffee-tables-25", "coffee-tables-26", "coffee-tables-27", "coffee-tables-28", "coffee-tables-29", "coffee-tables-30"]
       ]
     },
     {
@@ -79,7 +82,8 @@
       "cover": "specialty-tables-02",
       "sets": [
         ["specialty-tables-01", "specialty-tables-02", "specialty-tables-03", "specialty-tables-04", "specialty-tables-05"],
-        ["specialty-tables-06", "specialty-tables-07"]
+        ["specialty-tables-06", "specialty-tables-07"],
+        ["specialty-tables-08", "specialty-tables-09", "specialty-tables-10", "specialty-tables-11"]
       ]
     },
     {
@@ -104,7 +108,8 @@
       "photos": "cabinates",
       "cover": "cabinates-06",
       "sets": [
-        ["cabinates-05", "cabinates-06", "cabinates-07", "cabinates-08", "cabinates-03", "cabinates-04", "cabinates-01", "cabinates-02", "cabinates-09"]
+        ["cabinates-05", "cabinates-06", "cabinates-07", "cabinates-08", "cabinates-03", "cabinates-04", "cabinates-01", "cabinates-02", "cabinates-09"],
+        ["cabinates-10", "cabinates-11", "cabinates-12", "cabinates-13", "cabinates-14"]
       ]
     },
     {
@@ -134,7 +139,29 @@
       "cover": "small-gifts-02",
       "sets": [
         ["small-gifts-01", "small-gifts-02"],
-        ["small-gifts-03", "small-gifts-04", "small-gifts-05", "small-gifts-06"]
+        ["small-gifts-03", "small-gifts-04", "small-gifts-05", "small-gifts-06"],
+        ["small-gifts-07", "small-gifts-08", "small-gifts-09"],
+        ["small-gifts-10", "small-gifts-11", "small-gifts-12", "small-gifts-13", "small-gifts-14", "small-gifts-15"],
+        ["small-gifts-16"]
+      ]
+    },
+    {
+      "slug": "serving-carts",
+      "title": "Serving Carts",
+      "photos": "serving-carts",
+      "cover": "serving-carts-01",
+      "sets": [
+        ["serving-carts-01", "serving-carts-02", "serving-carts-03", "serving-carts-04"],
+        ["serving-carts-05", "serving-carts-06", "serving-carts-07"]
+      ]
+    },
+    {
+      "slug": "outdoor",
+      "title": "Outdoor",
+      "photos": "outdoor",
+      "cover": "outdoor-01",
+      "sets": [
+        ["outdoor-01"]
       ]
     },
     {

@@ -162,7 +162,7 @@ def work():
                 title = f"<h2>{escape(heading)}</h2>" if heading else ""
                 if named and heading == named["title"]:
                     title += "".join(f'<p class="center">{escape(p)}</p>' for p in named.get("prices", []))
-                    title += DEPOSIT
+                    title += DEPOSIT if named.get("prices") else ""
                 grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
         lines = "".join(f'<p class="center">{escape(p)}</p>' for p in c.get("prices", []))
         if c.get("prices"):
