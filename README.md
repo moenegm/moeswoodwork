@@ -15,6 +15,7 @@ Then open http://localhost:4173.
 
 - `settings.json` has the contact info, headline, colors, links, categories and cover photos.
 - `booking` and `booking_note` in `settings.json` are the notice on the home and quote pages. Empty `booking` hides it.
+- `deposit` is the line on the quote page and under prices. Empty hides it.
 - In `settings.json`, each category has `sets`: the photos of one piece. The first one is the cover.
   A photo that is in no set gets its own tile.
 - `named` in a category puts one design under its own heading. List the cover photo of each of its sets. Its `prices` lines show under the heading. A category can have its own `prices` too.

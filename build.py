@@ -33,6 +33,10 @@ BOOKING = (f'<p class="booking"><strong>{escape(S["booking"])}</strong> {escape(
            if S["booking"] else "")
 
 
+# Leave "deposit" empty in settings.json to hide it.
+DEPOSIT = f'<p class="center">{escape(S["deposit"])}</p>' if S["deposit"] else ""
+
+
 def page(path, title, body, desc=None):
     nav = [("/work/", "Work"), ("/reviews/", "Reviews"), ("/quote/", "Get a quote")]
     links = "".join(
@@ -158,8 +162,11 @@ def work():
                 title = f"<h2>{escape(heading)}</h2>" if heading else ""
                 if named and heading == named["title"]:
                     title += "".join(f'<p class="center">{escape(p)}</p>' for p in named.get("prices", []))
+                    title += DEPOSIT
                 grids.append(f'{title}<div class="sets">{"".join(blocks)}</div>')
         lines = "".join(f'<p class="center">{escape(p)}</p>' for p in c.get("prices", []))
+        if c.get("prices"):
+            lines += DEPOSIT
         body = (f'<section><p><a href="/work/">← All work</a></p><h1>{escape(c["title"])}</h1>'
                 f'{lines}{"".join(grids)}'
                 f'<p class="center"><a class="button" href="/quote/">Ask for one like this</a></p></section>')
@@ -194,6 +201,7 @@ def forms():
 <p>Tell me what you have in mind. A rough drawing or idea is enough to start.
 Want to pick a finish? <a href="/{colors['slug']}/">See the color samples</a>.</p>
 {BOOKING}
+{DEPOSIT}
 {form("Quote request", quote, "Send request")}
 <p class="center">Or {"call " + PHONE if PHONE else f'email <a href="mailto:{S["email"]}">{S["email"]}</a>'}.</p></section>""")
 
