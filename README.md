@@ -25,6 +25,10 @@ Then open http://localhost:4173.
 - Run `python3 build.py` after any change.
 - New photos go in `docs/img/work/` as `name-07.jpg` (large) and `name-07-s.jpg` (small), with the size added to `tools/dims.json`.
 
+## Logo
+
+- The site uses two small copies: `docs/img/logo.png` (480 px) and `docs/img/icon.png` (180 px, the browser tab).
+
 ## Forms
 
 The quote and review forms send to the address in `form_url`. New reviews arrive by email.
