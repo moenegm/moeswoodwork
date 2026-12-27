@@ -106,9 +106,8 @@
       "slug": "cabinets",
       "title": "Cabinets",
       "photos": "cabinates",
-      "cover": "cabinates-06",
+      "cover": "cabinates-10",
       "sets": [
-        ["cabinates-05", "cabinates-06", "cabinates-07", "cabinates-08", "cabinates-03", "cabinates-04", "cabinates-01", "cabinates-02", "cabinates-09"],
         ["cabinates-10", "cabinates-11", "cabinates-12", "cabinates-13", "cabinates-14"]
       ]
     },
