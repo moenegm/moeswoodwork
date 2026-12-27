@@ -23,6 +23,11 @@
     "facebook": "https://www.facebook.com/moeswoodwork/reviews",
     "marketplace": "https://www.facebook.com/marketplace/profile/100006256475611/"
   },
+  "social": {
+    "Facebook": "https://www.facebook.com/moeswoodwork",
+    "Instagram": "https://www.instagram.com/moeswoodwork",
+    "YouTube": "https://www.youtube.com/@moeswoodwork"
+  },
   "categories": [
     {
       "slug": "dining-sets",

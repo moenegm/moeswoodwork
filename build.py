@@ -14,6 +14,19 @@ TEL = "".join(c for c in S["phone"] if c.isdigit())
 # Leave "phone" empty in settings.json to hide it everywhere.
 PHONE = f'<a href="tel:+1{TEL}">{escape(S["phone"])}</a>' if TEL else ""
 
+ICONS = {
+    "Facebook": '<path fill="currentColor" d="M14 21v-7.5h2.6l.5-3.2H14V8.2c0-.9.5-1.7 1.8-1.7h1.4V3.8S15.9 3.5 14.7 3.5c-2.5 0-4.1 1.5-4.1 4.3v2.5H7.8v3.2h2.8V21z"/>',
+    "Instagram": '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4.5"/>'
+                 '<circle cx="12" cy="12" r="3.6"/></g><circle cx="16.6" cy="7.4" r="1.2" fill="currentColor"/>',
+    "YouTube": '<path fill="currentColor" fill-rule="evenodd" d="M6 5.5h12a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 15V9A3.5 3.5 0 0 1 6 5.5zM10 8.8v6.4l5.4-3.2z"/>',
+}
+# Remove a line from "social" in settings.json to hide that link.
+SOCIAL = "".join(
+    f'<a href="{escape(url)}" target="_blank" rel="noopener">'
+    f'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{ICONS[name]}</svg>{name}</a>'
+    for name, url in S["social"].items())
+SOCIAL = f'<nav class="social" aria-label="Social media">{SOCIAL}</nav>' if SOCIAL else ""
+
 
 def photos(cat):
     names = sorted(n for n in DIMS if n.rsplit("-", 1)[0] == cat["photos"])
@@ -82,6 +95,7 @@ def page(path, title, body, desc=None):
   <img src="/img/logo.png" alt="" width="96" height="96" loading="lazy">
   <p><strong>{escape(S['name'])}</strong><br>{escape(S['place'])}</p>
   <p>{PHONE + "<br>" if PHONE else ""}<a href="mailto:{S['email']}">{S['email']}</a></p>
+  {SOCIAL}
 </footer>
 <script src="/site.js"></script>
 </body>

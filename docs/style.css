@@ -77,6 +77,8 @@ section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
 
 footer { background: var(--walnut); color: var(--cream); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 3rem; padding: 2rem 1rem; margin-top: 2rem; text-align: center; }
 footer a { color: var(--tan); }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .75rem; font-size: .95rem; }
+.social a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; }
 
 .viewer { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgb(25 16 10 / .96); overflow: hidden; }
 .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
