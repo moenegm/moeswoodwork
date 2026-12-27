@@ -152,7 +152,7 @@
       "cover": "serving-carts-01",
       "sets": [
         ["serving-carts-01", "serving-carts-02", "serving-carts-03", "serving-carts-04"],
-        ["serving-carts-05", "serving-carts-06", "serving-carts-07"]
+        ["serving-carts-05", "serving-carts-06", "serving-carts-07"], ["serving-carts-08", "serving-carts-09", "serving-carts-10"]
       ]
     },
     {
